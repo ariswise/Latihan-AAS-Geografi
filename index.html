@@ -142,7 +142,7 @@
             <button type="button" id="btn-select-remedial" class="package-btn remedial-blink col-span-2 sm:col-span-1 flex items-center justify-between p-2 sm:p-2.5 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-950 transition cursor-pointer text-left">
               <div>
                 <div class="text-xs sm:text-sm font-extrabold flex items-center gap-1.5 text-rose-700">
-                  <span>SOAL REMEDIAL</span>
+                  <span>SOAL REMEDIAL ASAS</span>
                   <span class="inline-block w-2 h-2 rounded-full bg-rose-600 animate-ping"></span>
                 </div>
                 <div class="text-[10px] text-rose-700 font-medium">15 PG (Maks 60) + 5 Essay</div>
@@ -160,7 +160,7 @@
               <option value="">-- Pilih Nama Peserta Didik --</option>
               <option value="MANUAL">-- Ketik Nama Manual / Login Admin --</option>
             </select>
-            <input type="text" id="student-name" placeholder="Ketik Nama Lengkap" class="hidden mt-1.5 w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" />
+            <input type="text" id="student-name" placeholder="Ketik Nama Lengkap / Admin" class="hidden mt-1.5 w-full px-3 py-1.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition" />
           </div>
           <div>
             <label for="student-class" class="block text-xs font-semibold text-slate-700 mb-1">Kelas / Nomor Absen</label>
@@ -499,7 +499,7 @@
   <footer class="bg-white border-t border-slate-200 py-1.5 sm:py-2.5 shrink-0 z-20">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-600">
       <div class="hidden sm:block">
-        Latihan Asesmen Akhir Semester Geografi &bull; Paket Soal A, B &amp; Remedial
+        Latihan Asesmen Akhir Semester Geografi &bull; Paket Soal A, B &amp; Remedial ASAS
       </div>
       <div class="w-full sm:w-auto text-center font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg truncate">
         Dikembangkan Oleh : Aris Wicaksono, S.Pd.
@@ -517,7 +517,9 @@
       { name: "Ahmad Dwi Arya Putra Susanto", classInfo: "X-D / 01" },
       { name: "Aliyyah Ali Syehan", classInfo: "X-D / 03" },
       { name: "Daniswara Naja Anindya", classInfo: "X-D / 09" },
+      { name: "Deni Saputra", classInfo: "X-D / 10" },
       { name: "Kanaya Aulia", classInfo: "X-D / 16" },
+      { name: "Muhammad Bintang Fawwaz", classInfo: "X-D / 18" },
       { name: "Nada Aulia", classInfo: "X-D / 23" },
       { name: "Novelian Devinzy Putri", classInfo: "X-D / 26" },
       { name: "Robiatul Hadawiyah", classInfo: "X-D / 31" },
@@ -1570,7 +1572,7 @@
         studentClassInput.value = "";
         studentClassInput.readOnly = false;
         studentClassInput.classList.remove("bg-slate-50");
-        studentClassInput.placeholder = "Contoh: X-1 / 08";
+        studentClassInput.placeholder = "Contoh: X-1 / 08 atau SMAN 54 Jakarta";
         studentNameInput.focus();
       } else {
         const chosen = studentRoster[Number(val)];
@@ -1627,7 +1629,7 @@
 
     btnSelectPaketA.addEventListener("click", () => selectPackage("Paket A"));
     btnSelectPaketB.addEventListener("click", () => selectPackage("Paket B"));
-    btnSelectRemedial.addEventListener("click", () => selectPackage("SOAL REMEDIAL"));
+    btnSelectRemedial.addEventListener("click", () => selectPackage("SOAL REMEDIAL ASAS"));
 
     // Format Detik ke HH:MM:SS
     function formatTime(totalSec) {
@@ -1740,7 +1742,7 @@
     function renderQuestionPage() {
       const q = quizQuestions[currentQuestionIndex];
       currentPackageBadgeEl.textContent = selectedPackage;
-      currentPackageBadgeEl.className = selectedPackage === "SOAL REMEDIAL"
+      currentPackageBadgeEl.className = selectedPackage === "SOAL REMEDIAL ASAS"
         ? "bg-rose-700 text-white text-[11px] sm:text-xs font-bold px-2 py-1 rounded-lg shrink-0"
         : "bg-slate-800 text-white text-[11px] sm:text-xs font-bold px-2 py-1 rounded-lg shrink-0";
 
@@ -1966,8 +1968,8 @@
 
       let payloadData = {};
 
-      if (selectedPackage === "SOAL REMEDIAL") {
-        // Skoring khusus SOAL REMEDIAL: 15 PG @ 4 poin = Maksimal 60 Poin
+      if (selectedPackage === "SOAL REMEDIAL ASAS") {
+        // Skoring khusus SOAL REMEDIAL ASAS: 15 PG @ 4 poin = Maksimal 60 Poin
         let pgCorrect = 0;
         let pgWrong = 0;
         let pgUnanswered = 0;
@@ -2010,7 +2012,7 @@
         payloadData = {
           nama: studentName,
           kelas: studentClass,
-          paket: "SOAL REMEDIAL",
+          paket: "SOAL REMEDIAL ASAS",
           nilaiPG: pgScore,
           nilaiEssay: "Segera Di Koreksi",
           nilaiAkhir: "Segera Di Tampilkan",
@@ -2160,7 +2162,7 @@
           itemDiv.innerHTML = `
             <div class="flex items-center justify-between gap-2">
               <span class="font-bold text-sm text-slate-800">Soal No. ${q.no} <span class="text-xs font-normal text-slate-500">(${q.topic})</span></span>
-              ${selectedPackage === "SOAL REMEDIAL" ? statusBadge : standardBadge}
+              ${selectedPackage === "SOAL REMEDIAL ASAS" ? statusBadge : standardBadge}
             </div>
             <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${q.question.replace(/\n/g, "<br>")}</p>
             <div class="text-xs sm:text-sm space-y-1 pt-1">
